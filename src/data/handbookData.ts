@@ -1,9 +1,10 @@
- export interface Subtopic {
-   id: string;
-   title: string;
-   slug: string;
-   content: string;
- }
+export interface Subtopic {
+  id: string;
+  title: string;
+  slug: string;
+  content: string;
+  tryItCode?: string;
+}
  
  export interface Topic {
    id: string;
@@ -15,883 +16,1400 @@
  export const handbookData: Topic[] = [
    {
      id: "installation",
-     title: "Installation",
+     title: "JavaScript",
      slug: "installation",
-     subtopics: [
+  subtopics: [
        {
-         id: "getting-started",
-         title: "Getting Started",
-         slug: "getting-started",
-         content: `# Getting Started with React
- 
- React is a JavaScript library for building user interfaces. It lets you create reusable UI components and efficiently update the DOM when your data changes.
- 
- ## Prerequisites
- 
- Before you begin, make sure you have:
- - Node.js version 14.0 or higher installed
- - npm or yarn package manager
- - A code editor (VS Code recommended)
- - Basic knowledge of HTML, CSS, and JavaScript
- 
- ## Quick Start
- 
- The easiest way to get started with React is using Create React App:
- 
- \`\`\`bash
- npx create-react-app my-app
- cd my-app
- npm start
- \`\`\`
- 
- This will create a new React application with a modern build setup configured.
- 
- ## What You'll Learn
- 
- In this handbook, you'll learn:
- - How to create and nest components
- - How to add markup and styles
- - How to display data
- - How to render conditions and lists
- - How to respond to events and update the screen
- - How to share data between components
- 
- ## Next Steps
- 
- Once you have your development environment set up, you're ready to start learning React. Continue to the next section to add React to an existing website.`
-       },
-       {
-         id: "add-react-to-website",
-         title: "Add React to a Website",
-         slug: "add-react-to-website",
-         content: `# Add React to a Website
- 
- You can add React to an existing HTML page in under a minute. This approach is perfect for adding interactive components to an existing project.
- 
- ## Step 1: Add a DOM Container
- 
- First, add an empty \`<div>\` tag to mark the spot where you want to display something with React:
- 
- \`\`\`html
- <div id="like-button-container"></div>
- \`\`\`
- 
- ## Step 2: Add Script Tags
- 
- Next, add three \`<script>\` tags to the HTML page right before the closing \`</body>\` tag:
- 
- \`\`\`html
- <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
- <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
- <script src="like-button.js"></script>
- \`\`\`
- 
- ## Step 3: Create a React Component
- 
- Create a file called \`like-button.js\` next to your HTML page:
- 
- \`\`\`javascript
- function LikeButton() {
-   const [liked, setLiked] = React.useState(false);
- 
-   if (liked) {
-     return 'You liked this!';
-   }
- 
-   return React.createElement(
-     'button',
-     { onClick: () => setLiked(true) },
-     'Like'
-   );
- }
- 
- const container = document.getElementById('like-button-container');
- const root = ReactDOM.createRoot(container);
- root.render(React.createElement(LikeButton));
- \`\`\`
- 
- ## Using JSX (Optional)
- 
- The above example uses plain JavaScript. If you want to use JSX, you'll need to add Babel to compile it. This is recommended for larger applications.`
-       },
-       {
-         id: "create-react-app",
-         title: "Create a New React App",
-         slug: "create-react-app",
-         content: `# Create a New React App
- 
- When starting a new React project, we recommend using a toolchain that provides a production-ready build setup.
- 
- ## Create React App
- 
- Create React App is a comfortable environment for learning React and the best way to start building a new single-page application:
- 
- \`\`\`bash
- npx create-react-app my-app
- \`\`\`
- 
- This command creates a new folder with all the necessary files and configurations.
- 
- ## Project Structure
- 
- After creation, your project should look like this:
- 
- \`\`\`
- my-app/
-   README.md
-   node_modules/
-   package.json
-   public/
-     index.html
-     favicon.ico
-   src/
-     App.css
-     App.js
-     index.css
-     index.js
- \`\`\`
- 
- ## Available Scripts
- 
- In the project directory, you can run:
- 
- - \`npm start\` - Runs the app in development mode
- - \`npm test\` - Launches the test runner
- - \`npm run build\` - Builds the app for production
- 
- ## Alternative: Vite
- 
- For faster development experience, consider using Vite:
- 
- \`\`\`bash
- npm create vite@latest my-app -- --template react
- cd my-app
- npm install
- npm run dev
- \`\`\`
- 
- Vite offers faster hot module replacement and quicker build times.`
-       },
-       {
-         id: "cdn-links",
-         title: "CDN Links",
-         slug: "cdn-links",
-         content: `# CDN Links
- 
- Both React and ReactDOM are available over a CDN. These links are useful for quick prototyping or adding React to an existing page.
- 
- ## Development Versions
- 
- For development, use these unminified versions:
- 
- \`\`\`html
- <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
- <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
- \`\`\`
- 
- ## Production Versions
- 
- For production, use these minified and optimized versions:
- 
- \`\`\`html
- <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
- <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
- \`\`\`
- 
- ## Why Use CDN?
- 
- - Quick prototyping without build setup
- - Adding React to existing projects incrementally
- - Educational purposes and demos
- 
- ## Considerations
- 
- - CDN versions are not recommended for production applications
- - They don't include the benefits of tree-shaking
- - Consider using a bundler like webpack or Vite for production`
-       },
-       {
-         id: "release-channels",
-         title: "Release Channels",
-         slug: "release-channels",
-         content: `# Release Channels
- 
- React uses multiple release channels to manage different levels of stability.
- 
- ## Latest Channel
- 
- The Latest channel is used for stable, semver React releases. It's what you get when you install React from npm:
- 
- \`\`\`bash
- npm install react
- \`\`\`
- 
- This is the recommended channel for all production applications.
- 
- ## Canary Channel
- 
- The Canary channel tracks the main branch of the React repository. These are release candidates for the next semver release:
- 
- \`\`\`bash
- npm install react@canary
- \`\`\`
- 
- Use Canary to test upcoming features before they're released.
- 
- ## Experimental Channel
- 
- The Experimental channel includes experimental APIs and features:
- 
- \`\`\`bash
- npm install react@experimental
- \`\`\`
- 
- Experimental features may change significantly or be removed entirely.
- 
- ## Version Numbering
- 
- - Latest releases follow semver (e.g., 18.2.0)
- - Canary releases include a hash (e.g., 18.3.0-canary-abc123)
- - Experimental releases are labeled accordingly
- 
- ## Choosing a Channel
- 
- | Channel | Best For |
- |---------|----------|
- | Latest | Production apps |
- | Canary | Testing new features |
- | Experimental | Exploring future APIs |`
-       }
+  id: "js-data-types",
+  title: "Data Types, Arrays, Objects & Functions",
+  slug: "data-types",
+  content: `# JavaScript Data Types, Arrays, Objects & Functions
+
+## Primitive Data Types
+JavaScript has 7 primitive types:
+- string
+- number
+- boolean
+- undefined
+- null
+- symbol
+- bigint
+
+\`\`\`js
+let name = "Pritam";
+let age = 21;
+let isStudent = true;
+\`\`\`
+
+## Arrays
+Arrays store ordered collections of values.
+
+\`\`\`js
+const fruits = ["apple", "banana", "mango"];
+fruits.push("orange");
+\`\`\`
+
+## Objects
+Objects store key-value pairs.
+
+\`\`\`js
+const user = {
+  name: "Pritam",
+  role: "Intern",
+  active: true
+};
+\`\`\`
+
+## Functions
+Functions help reuse logic.
+
+\`\`\`js
+function greet(name) {
+  return "Hello " + name;
+}
+\`\`\`
+
+## Arrow Functions
+Shorter syntax for functions.
+
+\`\`\`js
+const greet = (name) => \`Hello \${name}\`;
+\`\`\`
+`
+  ,
+  tryItCode: `// Try editing and running this!
+const user = { name: "Pritam", age: 21 };
+const nums = [1, 2, 3];
+
+console.log("Name:", user.name);
+console.log("Sum:", nums.reduce((a, b) => a + b, 0));
+`
+},
+{
+  id: "js-control-flow",
+  title: "Control Flow & Operators",
+  slug: "control-flow",
+  content: `# Control Flow in JavaScript
+
+## If-Else
+\`\`\`js
+if (age >= 18) {
+  console.log("Adult");
+} else {
+  console.log("Minor");
+}
+\`\`\`
+
+## Switch
+\`\`\`js
+switch(day) {
+  case "Monday":
+    console.log("Start");
+    break;
+  default:
+    console.log("Other day");
+}
+\`\`\`
+
+## Loops
+\`\`\`js
+for (let i = 0; i < 5; i++) {
+  console.log(i);
+}
+\`\`\`
+
+## Operators
+\`\`\`js
+let sum = 10 + 5;
+let isEqual = (10 === "10"); // false
+\`\`\`
+`
+  ,
+  tryItCode: `const age = 17;
+if (age >= 18) {
+  console.log("Adult");
+} else {
+  console.log("Minor");
+}
+
+const day = "Monday";
+switch (day) {
+  case "Monday":
+    console.log("Start");
+    break;
+  default:
+    console.log("Other day");
+}
+`
+},
+{
+  id: "js-events",
+  title: "Events in JavaScript",
+  slug: "events",
+  content: `# JavaScript Events
+
+Events allow interaction with the user.
+
+## Click Event
+\`\`\`html
+<button id="btn">Click me</button>
+\`\`\`
+
+\`\`\`js
+document.getElementById("btn")
+  .addEventListener("click", () => {
+    alert("Button clicked");
+  });
+\`\`\`
+
+## Common Events
+- click
+- input
+- submit
+- mouseover
+`
+  ,
+  tryItCode: `// Basic event simulation
+function handleClick() {
+  console.log("Button clicked");
+}
+
+handleClick();
+`
+},
+{
+  id: "js-hof",
+  title: "Higher-Order Functions",
+  slug: "higher-order-functions",
+  content: `# Higher-Order Functions
+
+## map
+\`\`\`js
+const nums = [1, 2, 3];
+const doubled = nums.map(n => n * 2);
+\`\`\`
+
+## filter
+\`\`\`js
+const even = nums.filter(n => n % 2 === 0);
+\`\`\`
+
+## reduce
+\`\`\`js
+const sum = nums.reduce((acc, n) => acc + n, 0);
+\`\`\`
+
+## forEach
+\`\`\`js
+nums.forEach(n => console.log(n));
+\`\`\`
+`
+  ,
+  tryItCode: `const nums = [1, 2, 3, 4, 5];
+const doubled = nums.map(n => n * 2);
+const evens = nums.filter(n => n % 2 === 0);
+const sum = nums.reduce((acc, n) => acc + n, 0);
+
+console.log("doubled:", doubled);
+console.log("evens:", evens);
+console.log("sum:", sum);
+`
+},
+{
+  id: "js-destructuring-crud",
+  title: "Destructuring & CRUD Operations",
+  slug: "destructuring-crud",
+  content: `# Destructuring & CRUD
+
+## Object Destructuring
+\`\`\`js
+const user = { name: "A", age: 20 };
+const { name, age } = user;
+\`\`\`
+
+## Array Destructuring
+\`\`\`js
+const [first, second] = ["a", "b"];
+\`\`\`
+
+## CRUD Example
+\`\`\`js
+let users = [];
+
+// Create
+users.push({ id: 1, name: "A" });
+
+// Read
+users.find(u => u.id === 1);
+
+// Update
+users = users.map(u => u.id === 1 ? { ...u, name: "B" } : u);
+
+// Delete
+users = users.filter(u => u.id !== 1);
+\`\`\`
+`
+  ,
+  tryItCode: `const user = { name: "A", age: 20 };
+const { name, age } = user;
+console.log(name, age);
+
+let users = [];
+users.push({ id: 1, name: "A" });
+users = users.map(u => u.id === 1 ? { ...u, name: "B" } : u);
+console.log(users);
+`
+},
+{
+  id: "js-async",
+  title: "Promises, Async/Await & Fetch",
+  slug: "async-js",
+  content: `# Async JavaScript
+
+## Promises
+\`\`\`js
+fetch(url)
+  .then(res => res.json())
+  .then(data => console.log(data))
+  .catch(err => console.error(err));
+\`\`\`
+
+## Async/Await
+\`\`\`js
+async function getData() {
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    console.log(data);
+  } catch (err) {
+    console.error(err);
+  }
+}
+\`\`\`
+`
+  ,
+  tryItCode: `const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+async function demo() {
+  console.log("Start");
+  await wait(200);
+  console.log("After 200ms");
+}
+
+demo();
+`
+},
+{
+  id: "js-dom",
+  title: "DOM Manipulation & Query Selectors",
+  slug: "dom",
+  content: `# DOM Manipulation
+
+## Query Selectors
+\`\`\`js
+const title = document.querySelector("h1");
+const items = document.querySelectorAll(".item");
+\`\`\`
+
+## Updating DOM
+\`\`\`js
+title.textContent = "Updated Title";
+title.classList.add("active");
+\`\`\`
+`
+  ,
+  tryItCode: `const title = { textContent: "Old Title" };
+title.textContent = "Updated Title";
+console.log(title.textContent);
+`
+},
+{
+  id: "js-modules",
+  title: "Modules & ES6+ Features",
+  slug: "modules-es6",
+  content: `# ES6+ & Modules
+
+## let & const
+\`\`\`js
+let count = 0;
+const MAX = 10;
+\`\`\`
+
+## Template Literals
+\`\`\`js
+const msg = \`Hello \${name}\`;
+\`\`\`
+
+## Modules
+\`\`\`js
+// math.js
+export const add = (a, b) => a + b;
+
+// app.js
+import { add } from "./math.js";
+\`\`\`
+`
+  ,
+  tryItCode: `let count = 0;
+const MAX = 10;
+const msg = \`Hello \${"Pritam"}\`;
+
+console.log(count, MAX, msg);
+`
+}
+
      ]
    },
    {
      id: "main-concepts",
-     title: "Main Concepts",
+     title: "React Basics",
      slug: "main-concepts",
      subtopics: [
        {
-         id: "hello-world",
-         title: "Hello World",
-         slug: "hello-world",
-         content: `# Hello World
- 
- The smallest React example looks like this:
- 
- \`\`\`jsx
- const root = ReactDOM.createRoot(document.getElementById('root'));
- root.render(<h1>Hello, world!</h1>);
- \`\`\`
- 
- It displays a heading saying "Hello, world!" on the page.
- 
- ## How to Read This Guide
- 
- In this guide, we will examine the building blocks of React apps: elements and components. Once you master them, you can create complex apps from small reusable pieces.
- 
- ## Knowledge Level Assumptions
- 
- React is a JavaScript library, so we'll assume you have a basic understanding of the JavaScript language. If you don't feel very confident, we recommend going through a JavaScript tutorial first to check your knowledge level.`
-       },
-       {
-         id: "introducing-jsx",
-         title: "Introducing JSX",
-         slug: "introducing-jsx",
-         content: `# Introducing JSX
- 
- Consider this variable declaration:
- 
- \`\`\`jsx
- const element = <h1>Hello, world!</h1>;
- \`\`\`
- 
- This funny tag syntax is neither a string nor HTML. It is called JSX, and it is a syntax extension to JavaScript.
- 
- ## Why JSX?
- 
- React embraces the fact that rendering logic is inherently coupled with other UI logic: how events are handled, how the state changes over time, and how the data is prepared for display.
- 
- ## Embedding Expressions in JSX
- 
- You can put any valid JavaScript expression inside curly braces in JSX:
- 
- \`\`\`jsx
- const name = 'Josh Perez';
- const element = <h1>Hello, {name}</h1>;
- \`\`\`
- 
- ## JSX is an Expression Too
- 
- After compilation, JSX expressions become regular JavaScript function calls and evaluate to JavaScript objects.`
-       },
-       {
-         id: "rendering-elements",
-         title: "Rendering Elements",
-         slug: "rendering-elements",
-         content: `# Rendering Elements
- 
- Elements are the smallest building blocks of React apps. An element describes what you want to see on the screen.
- 
- ## Rendering an Element into the DOM
- 
- Let's say there is a \`<div>\` somewhere in your HTML file:
- 
- \`\`\`html
- <div id="root"></div>
- \`\`\`
- 
- We call this a "root" DOM node because everything inside it will be managed by React DOM.
- 
- \`\`\`jsx
- const root = ReactDOM.createRoot(document.getElementById('root'));
- const element = <h1>Hello, world</h1>;
- root.render(element);
- \`\`\`
- 
- ## Updating the Rendered Element
- 
- React elements are immutable. Once you create an element, you can't change its children or attributes. The only way to update the UI is to create a new element and pass it to \`root.render()\`.`
-       },
-       {
-         id: "components-and-props",
-         title: "Components and Props",
-         slug: "components-and-props",
-         content: `# Components and Props
- 
- Components let you split the UI into independent, reusable pieces, and think about each piece in isolation.
- 
- ## Function and Class Components
- 
- The simplest way to define a component is to write a JavaScript function:
- 
- \`\`\`jsx
- function Welcome(props) {
-   return <h1>Hello, {props.name}</h1>;
- }
- \`\`\`
- 
- This function is a valid React component because it accepts a single "props" object argument with data and returns a React element.
- 
- ## Rendering a Component
- 
- \`\`\`jsx
- const root = ReactDOM.createRoot(document.getElementById('root'));
- const element = <Welcome name="Sara" />;
- root.render(element);
- \`\`\`
- 
- ## Composing Components
- 
- Components can refer to other components in their output. This lets us use the same component abstraction for any level of detail.`
-       },
-       {
-         id: "state-and-lifecycle",
-         title: "State and Lifecycle",
-         slug: "state-and-lifecycle",
-         content: `# State and Lifecycle
- 
- This page introduces the concept of state and lifecycle in a React component.
- 
- ## Converting a Function to a Class
- 
- State is similar to props, but it is private and fully controlled by the component.
- 
- ## Using State Correctly
- 
- There are three things you should know about \`setState()\`:
- 
- 1. **Do Not Modify State Directly**
- 
- \`\`\`jsx
- // Wrong
- this.state.comment = 'Hello';
- 
- // Correct
- this.setState({comment: 'Hello'});
- \`\`\`
- 
- 2. **State Updates May Be Asynchronous**
- 
- React may batch multiple \`setState()\` calls into a single update for performance.
- 
- 3. **State Updates are Merged**
- 
- When you call \`setState()\`, React merges the object you provide into the current state.`
-       }
+  id: "react-jsx-setup",
+  title: "JSX & Project Setup (CRA, Vite, Next Preview)",
+  slug: "jsx-project-setup",
+  content: `# JSX & Project Setup
+
+## What is JSX?
+JSX stands for JavaScript XML. It allows you to write HTML-like syntax inside JavaScript.
+
+\`\`\`jsx
+const element = <h1>Hello React</h1>;
+\`\`\`
+
+JSX is **not HTML**. It gets compiled to JavaScript.
+
+## JSX Rules
+- Must return a single parent element
+- Use \`className\` instead of \`class\`
+- JavaScript expressions go inside \`{}\`
+
+\`\`\`jsx
+const name = "Pritam";
+return <h1>Hello {name}</h1>;
+\`\`\`
+
+## Project Setup Options
+
+### Create React App (CRA)
+Best for beginners, but slower builds.
+\`\`\`bash
+npx create-react-app my-app
+\`\`\`
+
+### Vite (Recommended)
+Fast, lightweight, modern.
+\`\`\`bash
+npm create vite@latest
+\`\`\`
+
+### Next.js (Preview)
+Used for production-grade apps.
+\`\`\`bash
+npx create-next-app
+\`\`\`
+
+## Folder Structure (Basic)
+- src/
+  - components/
+  - pages/
+  - App.jsx
+`
+  ,
+  tryItCode: `const element = "<h1>Hello React</h1>";
+const name = "Pritam";
+const msg = \`Hello \${name}\`;
+
+console.log(element);
+console.log(msg);
+`
+},
+{
+  id: "react-components-props",
+  title: "Components & Props",
+  slug: "components-props",
+  content: `# Components & Props
+
+## What is a Component?
+A component is a reusable piece of UI.
+
+\`\`\`jsx
+function Header() {
+  return <h1>Training Handbook</h1>;
+}
+\`\`\`
+
+## Functional Components
+Modern React uses functions instead of classes.
+
+## Props
+Props allow data to be passed from parent to child.
+
+\`\`\`jsx
+function Welcome(props) {
+  return <h2>Hello {props.name}</h2>;
+}
+
+<Welcome name="Pritam" />
+\`\`\`
+
+## Destructuring Props
+\`\`\`jsx
+function Welcome({ name }) {
+  return <h2>Hello {name}</h2>;
+}
+\`\`\`
+
+## Props are Read-only
+You cannot modify props inside a component.
+`
+  ,
+  tryItCode: `function Welcome(props) {
+  return "Hello " + props.name;
+}
+
+console.log(Welcome({ name: "Pritam" }));
+`
+},
+{
+  id: "react-state-hooks",
+  title: "State & Hooks (useState, useEffect)",
+  slug: "state-hooks",
+  content: `# State & Hooks
+
+## What is State?
+State represents data that changes over time.
+
+\`\`\`jsx
+import { useState } from "react";
+
+const [count, setCount] = useState(0);
+\`\`\`
+
+## Updating State
+\`\`\`jsx
+<button onClick={() => setCount(count + 1)}>
+  Increment
+</button>
+\`\`\`
+
+## useEffect
+Used for side effects like API calls.
+
+\`\`\`jsx
+import { useEffect } from "react";
+
+useEffect(() => {
+  console.log("Component mounted");
+}, []);
+\`\`\`
+
+## Common useEffect Scenarios
+- API calls
+- Event listeners
+- Timers
+- Syncing props to state
+`
+  ,
+  tryItCode: `let count = 0;
+function setCount(next) {
+  count = next;
+  console.log("count:", count);
+}
+
+setCount(count + 1);
+`
+},
+{
+  id: "react-events",
+  title: "Event Handling in React",
+  slug: "event-handling",
+  content: `# Event Handling in React
+
+## Handling Events
+React events are written in camelCase.
+
+\`\`\`jsx
+<button onClick={handleClick}>Click</button>
+\`\`\`
+
+## Inline Event Handlers
+\`\`\`jsx
+<button onClick={() => alert("Clicked")}>
+  Click me
+</button>
+\`\`\`
+
+## Event Object
+\`\`\`jsx
+function handleChange(e) {
+  console.log(e.target.value);
+}
+\`\`\`
+
+## Prevent Default
+\`\`\`jsx
+function handleSubmit(e) {
+  e.preventDefault();
+}
+\`\`\`
+`
+  ,
+  tryItCode: `function handleClick() {
+  console.log("Clicked");
+}
+
+handleClick();
+`
+},
+{
+  id: "react-conditional-lists",
+  title: "Conditional Rendering & Lists",
+  slug: "conditional-lists",
+  content: `# Conditional Rendering & Lists
+
+## Conditional Rendering
+\`\`\`jsx
+{isLoggedIn && <Dashboard />}
+\`\`\`
+
+\`\`\`jsx
+{status === "loading" ? <Loader /> : <Content />}
+\`\`\`
+
+## Rendering Lists
+\`\`\`jsx
+const users = ["A", "B", "C"];
+
+{users.map(user => (
+  <li key={user}>{user}</li>
+))}
+\`\`\`
+
+## Keys
+Keys help React identify list items efficiently.
+Always use a unique key.
+`
+  ,
+  tryItCode: `const users = ["A", "B", "C"];
+const list = users.map(user => \`User: \${user}\`);
+console.log(list);
+`
+},
+{
+  id: "react-router",
+  title: "React Router Basics",
+  slug: "react-router",
+  content: `# React Router Basics
+
+## Why Routing?
+Single Page Applications need navigation without reloads.
+
+## Installation
+\`\`\`bash
+npm install react-router-dom
+\`\`\`
+
+## Basic Setup
+\`\`\`jsx
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+<BrowserRouter>
+  <Routes>
+    <Route path="/" element={<Home />} />
+    <Route path="/details" element={<Details />} />
+  </Routes>
+</BrowserRouter>
+\`\`\`
+
+## useParams
+Used to read dynamic URL values.
+`
+  ,
+  tryItCode: `const path = "/details/123";
+const id = path.split("/").pop();
+console.log("route id:", id);
+`
+},
+{
+  id: "react-state-management",
+  title: "Zustand (Context API – Optional)",
+  slug: "zustand-context",
+  content: `# State Management
+
+## Why State Management?
+To share data across multiple components.
+
+## Context API (Basic)
+\`\`\`jsx
+const AppContext = createContext();
+\`\`\`
+
+Used for small apps but can get complex.
+
+## Zustand (Recommended)
+Lightweight, simple global state.
+
+\`\`\`js
+const useStore = create(set => ({
+  count: 0,
+  increment: () => set(state => ({ count: state.count + 1 }))
+}));
+\`\`\`
+
+Zustand avoids prop drilling and boilerplate.
+`
+  ,
+  tryItCode: `const store = { count: 0 };
+const increment = () => { store.count += 1; };
+increment();
+console.log(store.count);
+`
+},
+{
+  id: "react-dev-tools",
+  title: "Chrome DevTools & React DevTools",
+  slug: "dev-tools",
+  content: `# Debugging Tools
+
+## Chrome DevTools
+- Inspect elements
+- Network tab for API calls
+- Console logs
+
+## React DevTools
+- Inspect component tree
+- View props & state
+- Detect unnecessary re-renders
+
+## Why This Matters
+Good debugging skills = faster development + fewer bugs.
+`
+  ,
+  tryItCode: `const data = { user: "Pritam", role: "Intern" };
+console.log("inspect:", data);
+`
+},
+{
+  id: "react-project",
+  title: "Project: Simple List + Details Page",
+  slug: "react-project",
+  content: `# Project: Simple List + Details Page
+
+## Goal
+Build a small React app with:
+- A list page
+- A details page
+- Routing between them
+
+## Features
+- List of items (users/products/articles)
+- Click item → navigate to details page
+- URL-based navigation using React Router
+
+## High-Level Steps
+
+### 1. Setup Project
+Use Vite or CRA.
+
+### 2. Create Pages
+- ListPage.jsx
+- DetailsPage.jsx
+
+### 3. Add Routing
+Use React Router with dynamic routes:
+\`/items/:id\`
+
+### 4. Pass Data
+- Use URL params
+- Or shared state (Context/Zustand)
+
+### 5. UI Enhancements
+- Back button
+- Loading state
+- Empty state handling
+
+## What This Project Teaches
+- Components
+- Props
+- State
+- Routing
+- Real-world React structure
+`
+  ,
+  tryItCode: `const items = [{ id: 1, name: "A" }, { id: 2, name: "B" }];
+const item = items.find(i => i.id === 2);
+console.log(item);
+`
+}
+
      ]
    },
    {
      id: "advanced-guides",
-     title: "Advanced Guides",
+     title: "Advanced React",
      slug: "advanced-guides",
      subtopics: [
        {
-         id: "accessibility",
-         title: "Accessibility",
-         slug: "accessibility",
-         content: `# Accessibility
- 
- Web accessibility (also referred to as a11y) is the design and creation of websites that can be used by everyone.
- 
- ## Why Accessibility?
- 
- Accessibility support is necessary to allow assistive technology to interpret web pages. React fully supports building accessible websites, often by using standard HTML techniques.
- 
- ## Standards and Guidelines
- 
- - **WCAG** - Web Content Accessibility Guidelines provide guidelines for creating accessible web sites.
- - **WAI-ARIA** - The Web Accessibility Initiative - Accessible Rich Internet Applications document contains techniques for building fully accessible JavaScript widgets.
- 
- ## Semantic HTML
- 
- Semantic HTML is the foundation of accessibility in a web application. Using the various HTML elements to reinforce the meaning of information in our websites will often give us accessibility for free.`
-       },
-       {
-         id: "code-splitting",
-         title: "Code-Splitting",
-         slug: "code-splitting",
-         content: `# Code-Splitting
- 
- Bundling is great, but as your app grows, your bundle will grow too. Code-splitting is a feature supported by bundlers which can create multiple bundles.
- 
- ## import()
- 
- The best way to introduce code-splitting into your app is through the dynamic \`import()\` syntax:
- 
- \`\`\`jsx
- // Before
- import { add } from './math';
- 
- // After
- import('./math').then(math => {
-   console.log(math.add(16, 26));
- });
- \`\`\`
- 
- ## React.lazy
- 
- \`React.lazy\` lets you render a dynamic import as a regular component:
- 
- \`\`\`jsx
- const OtherComponent = React.lazy(() => import('./OtherComponent'));
- \`\`\`
- 
- This will automatically load the bundle containing the \`OtherComponent\` when this component is first rendered.`
-       },
-       {
-         id: "context",
-         title: "Context",
-         slug: "context",
-         content: `# Context
- 
- Context provides a way to pass data through the component tree without having to pass props down manually at every level.
- 
- ## When to Use Context
- 
- Context is designed to share data that can be considered "global" for a tree of React components, such as the current authenticated user, theme, or preferred language.
- 
- ## Creating Context
- 
- \`\`\`jsx
- const ThemeContext = React.createContext('light');
- 
- function App() {
-   return (
-     <ThemeContext.Provider value="dark">
-       <Toolbar />
-     </ThemeContext.Provider>
-   );
- }
- \`\`\`
- 
- ## useContext Hook
- 
- \`\`\`jsx
- function ThemedButton() {
-   const theme = useContext(ThemeContext);
-   return <button className={theme}>Themed Button</button>;
- }
- \`\`\``
-       },
-       {
-         id: "error-boundaries",
-         title: "Error Boundaries",
-         slug: "error-boundaries",
-         content: `# Error Boundaries
- 
- Error boundaries are React components that catch JavaScript errors anywhere in their child component tree, log those errors, and display a fallback UI.
- 
- ## Introducing Error Boundaries
- 
- A class component becomes an error boundary if it defines either \`static getDerivedStateFromError()\` or \`componentDidCatch()\`:
- 
- \`\`\`jsx
- class ErrorBoundary extends React.Component {
-   constructor(props) {
-     super(props);
-     this.state = { hasError: false };
-   }
- 
-   static getDerivedStateFromError(error) {
-     return { hasError: true };
-   }
- 
-   componentDidCatch(error, errorInfo) {
-     logErrorToMyService(error, errorInfo);
-   }
- 
-   render() {
-     if (this.state.hasError) {
-       return <h1>Something went wrong.</h1>;
-     }
-     return this.props.children;
-   }
- }
- \`\`\`
- 
- ## Where to Place Error Boundaries
- 
- You can wrap top-level route components or individual widgets to protect them from crashing the rest of the application.`
-       }
+  id: "advanced-hooks",
+  title: "Hooks in Depth (useCallback, useMemo, useReducer, Custom Hooks)",
+  slug: "advanced-hooks",
+  content: `# Hooks in Depth
+
+## Why Advanced Hooks?
+As applications grow, state logic, re-renders, and performance issues become harder to manage.
+
+---
+
+## useCallback
+Memoizes a function so it doesn't get recreated on every render.
+
+### Problem
+Functions get re-created → unnecessary child re-renders.
+
+### Solution
+\`\`\`jsx
+const handleClick = useCallback(() => {
+  setCount(c => c + 1);
+}, []);
+\`\`\`
+
+Use when passing functions to memoized components.
+
+---
+
+## useMemo
+Memoizes a computed value.
+
+### Example
+\`\`\`jsx
+const expensiveValue = useMemo(() => {
+  return heavyCalculation(data);
+}, [data]);
+\`\`\`
+
+Use for:
+- Expensive calculations
+- Derived state
+
+---
+
+## useReducer
+Alternative to useState for complex state logic.
+
+### Example
+\`\`\`jsx
+function reducer(state, action) {
+  switch (action.type) {
+    case "increment":
+      return { count: state.count + 1 };
+    default:
+      return state;
+  }
+}
+
+const [state, dispatch] = useReducer(reducer, { count: 0 });
+\`\`\`
+
+Best for:
+- Complex state transitions
+- Predictable state updates
+
+---
+
+## Custom Hooks
+Extract reusable logic into hooks.
+
+### Example
+\`\`\`jsx
+function useToggle(initial = false) {
+  const [value, setValue] = useState(initial);
+  const toggle = () => setValue(v => !v);
+  return [value, toggle];
+}
+\`\`\`
+
+Custom hooks improve readability and reuse.
+`
+  ,
+  tryItCode: `let value = false;
+const toggle = () => { value = !value; };
+toggle();
+console.log("toggle:", value);
+`
+},
+{
+  id: "performance-optimization",
+  title: "Performance Optimization (Lazy Loading, Suspense, React.memo)",
+  slug: "performance-optimization",
+  content: `# Performance Optimization
+
+## Why Performance Matters?
+Slow renders = poor UX and wasted resources.
+
+---
+
+## React.memo
+Prevents re-rendering if props haven't changed.
+
+\`\`\`jsx
+const Button = React.memo(({ onClick }) => {
+  return <button onClick={onClick}>Click</button>;
+});
+\`\`\`
+
+Best combined with useCallback.
+
+---
+
+## Lazy Loading
+Load components only when needed.
+
+\`\`\`jsx
+const HeavyComponent = React.lazy(() => import("./HeavyComponent"));
+\`\`\`
+
+---
+
+## Suspense
+Shows fallback UI while loading.
+
+\`\`\`jsx
+<Suspense fallback={<Loader />}>
+  <HeavyComponent />
+</Suspense>
+\`\`\`
+
+---
+
+## When to Optimize
+- Large lists
+- Heavy calculations
+- Frequent re-renders
+
+Premature optimization is worse than no optimization.
+`
+  ,
+  tryItCode: `const expensive = (n) => n * n;
+const result = expensive(12);
+console.log("result:", result);
+`
+},
+{
+  id: "virtualized-lists",
+  title: "Virtualized Lists (react-window / react-virtualized)",
+  slug: "virtualized-lists",
+  content: `# Virtualized Lists
+
+## Problem
+Rendering thousands of DOM nodes slows apps.
+
+---
+
+## What is Virtualization?
+Only render visible items in the viewport.
+
+---
+
+## react-window (Recommended)
+Lightweight and fast.
+
+\`\`\`jsx
+import { FixedSizeList as List } from "react-window";
+
+<List
+  height={400}
+  itemCount={1000}
+  itemSize={35}
+  width={300}
+>
+  {({ index, style }) => (
+    <div style={style}>Item {index}</div>
+  )}
+</List>
+\`\`\`
+
+---
+
+## When to Use
+- Large tables
+- Logs
+- Infinite scrolling feeds
+
+Virtualization dramatically improves performance.
+`
+  ,
+  tryItCode: `const total = 1000;
+const visible = 10;
+const start = 20;
+const items = Array.from({ length: visible }, (_, i) => start + i);
+console.log("visible items:", items);
+`
+},
+{
+  id: "prop-drilling",
+  title: "Prop Drilling Solutions (Context & Custom Hooks)",
+  slug: "prop-drilling",
+  content: `# Prop Drilling Solutions
+
+## What is Prop Drilling?
+Passing props through multiple layers unnecessarily.
+
+---
+
+## Context API Solution
+\`\`\`jsx
+const ThemeContext = createContext();
+
+<ThemeContext.Provider value="dark">
+  <App />
+</ThemeContext.Provider>
+\`\`\`
+
+Access anywhere using \`useContext\`.
+
+---
+
+## Custom Hook Wrapper
+\`\`\`jsx
+function useTheme() {
+  return useContext(ThemeContext);
+}
+\`\`\`
+
+---
+
+## When to Use Context
+- Global UI state
+- Auth
+- Theme
+
+Avoid using Context for high-frequency updates.
+`
+  ,
+  tryItCode: `const theme = "dark";
+function useTheme() {
+  return theme;
+}
+console.log("theme:", useTheme());
+`
+},
+{
+  id: "error-boundaries",
+  title: "Error Boundaries & Suspense Fallback",
+  slug: "error-boundaries",
+  content: `# Error Boundaries & Suspense Fallback
+
+## What is an Error Boundary?
+Catches JavaScript errors in components.
+
+---
+
+## Error Boundary Example
+\`\`\`jsx
+class ErrorBoundary extends React.Component {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return <h2>Something went wrong.</h2>;
+    }
+    return this.props.children;
+  }
+}
+\`\`\`
+
+Wrap risky components.
+
+---
+
+## Suspense Fallback
+Handles loading states for async components.
+
+\`\`\`jsx
+<Suspense fallback={<Loading />}>
+  <Component />
+</Suspense>
+\`\`\`
+
+---
+
+## Real-World Usage
+- API failures
+- Lazy-loaded routes
+- Fault isolation
+
+Good error handling = professional apps.
+`
+  ,
+  tryItCode: `function risky() {
+  throw new Error("Boom");
+}
+
+try {
+  risky();
+} catch (e) {
+  console.log("caught:", e.message);
+}
+`
+}
+
      ]
    },
    {
      id: "api-reference",
-     title: "API Reference",
+     title: "Next.js",
      slug: "api-reference",
      subtopics: [
        {
-         id: "react-api",
-         title: "React",
-         slug: "react-api",
-         content: `# React Top-Level API
- 
- React is the entry point to the React library. If you use ES6 with npm, you can write \`import React from 'react'\`.
- 
- ## Overview
- 
- ### Components
- 
- React components let you split the UI into independent, reusable pieces:
- 
- - \`React.Component\`
- - \`React.PureComponent\`
- - \`React.memo\`
- 
- ### Creating React Elements
- 
- - \`createElement()\`
- - \`createFactory()\`
- 
- ### Transforming Elements
- 
- - \`cloneElement()\`
- - \`isValidElement()\`
- - \`React.Children\`
- 
- ### Fragments
- 
- - \`React.Fragment\`
- 
- ### Refs
- 
- - \`React.createRef\`
- - \`React.forwardRef\`
- 
- ### Suspense
- 
- - \`React.lazy\`
- - \`React.Suspense\``
-       },
-       {
-         id: "react-dom-api",
-         title: "ReactDOM",
-         slug: "react-dom-api",
-         content: `# ReactDOM
- 
- The react-dom package provides DOM-specific methods that can be used at the top level of your app.
- 
- ## Overview
- 
- ### React 18 APIs
- 
- - \`createRoot()\` - Creates a root to render React elements
- - \`hydrateRoot()\` - Same as createRoot but for server-rendered content
- 
- ### Legacy APIs (React 17 and earlier)
- 
- - \`render()\` - Renders a React element into the DOM
- - \`hydrate()\` - For hydrating server-rendered markup
- - \`unmountComponentAtNode()\` - Removes a mounted React component
- 
- ## Browser Support
- 
- React supports all modern browsers, including IE11 with polyfills.
- 
- ## createRoot
- 
- \`\`\`jsx
- import { createRoot } from 'react-dom/client';
- 
- const container = document.getElementById('root');
- const root = createRoot(container);
- root.render(<App />);
- \`\`\``
-       },
-       {
-         id: "dom-elements",
-         title: "DOM Elements",
-         slug: "dom-elements",
-         content: `# DOM Elements
- 
- React implements a browser-independent DOM system for performance and cross-browser compatibility.
- 
- ## Differences In Attributes
- 
- There are a number of attributes that work differently between React and HTML:
- 
- ### className
- 
- To specify a CSS class, use the \`className\` attribute:
- 
- \`\`\`jsx
- <div className="menu">Menu</div>
- \`\`\`
- 
- ### htmlFor
- 
- Since \`for\` is a reserved word in JavaScript, React uses \`htmlFor\`:
- 
- \`\`\`jsx
- <label htmlFor="name">Name</label>
- \`\`\`
- 
- ### style
- 
- The \`style\` attribute accepts a JavaScript object:
- 
- \`\`\`jsx
- <div style={{ color: 'blue', fontSize: 20 }}>Styled</div>
- \`\`\`
- 
- ### dangerouslySetInnerHTML
- 
- React's replacement for using \`innerHTML\` in the browser DOM:
- 
- \`\`\`jsx
- <div dangerouslySetInnerHTML={{ __html: '<b>Bold</b>' }} />
- \`\`\``
-       }
+  id: "next-setup",
+  title: "Next.js Project Setup (App Router)",
+  slug: "next-setup",
+  content: `# Next.js Project Setup (App Router)
+
+## What is Next.js?
+Next.js is a React framework that adds:
+- File-based routing
+- Server-side rendering
+- API routes
+- Performance optimizations
+
+---
+
+## Creating a Next.js App
+\`\`\`bash
+npx create-next-app@latest
+\`\`\`
+
+Choose:
+- App Router → Yes
+- TypeScript → Recommended
+- Tailwind → Optional
+
+---
+
+## App Router Basics
+\`app/\` replaces the old \`pages/\` directory.
+
+\`\`\`
+app/
+ ├─ layout.tsx
+ ├─ page.tsx
+ └─ globals.css
+\`\`\`
+
+- \`page.tsx\` → route
+- \`layout.tsx\` → shared UI
+- Server components by default
+
+---
+
+## Why App Router?
+- Better performance
+- Streaming support
+- Server-first architecture
+`
+  ,
+  tryItCode: `const routes = ["app/page.tsx", "app/about/page.tsx"];
+console.log("routes:", routes);
+`
+},
+{
+  id: "next-routing",
+  title: "Pages & File-based Routing (Dynamic Routes)",
+  slug: "next-routing",
+  content: `# Pages & File-Based Routing
+
+## Static Routes
+File structure defines routes.
+
+\`\`\`
+app/about/page.tsx → /about
+\`\`\`
+
+---
+
+## Dynamic Routes
+Use square brackets.
+
+\`\`\`
+app/products/[id]/page.tsx → /products/123
+\`\`\`
+
+Access params:
+\`\`\`tsx
+export default function Page({ params }) {
+  return <h1>{params.id}</h1>;
+}
+\`\`\`
+
+---
+
+## Nested Routes
+\`\`\`
+app/dashboard/settings/page.tsx
+\`\`\`
+
+Next.js automatically handles nesting.
+`
+  ,
+  tryItCode: `const path = "app/products/[id]/page.tsx";
+const route = path
+  .replace("app/", "/")
+  .replace("/page.tsx", "")
+  .replace("[id]", "123");
+console.log("route:", route);
+`
+},
+{
+  id: "next-ssr",
+  title: "Server-Side Rendering (SSR) with API Call",
+  slug: "next-ssr",
+  content: `# Server-Side Rendering with API Calls
+
+## What is SSR?
+HTML is generated on the server for every request.
+
+---
+
+## Fetching Data on Server
+\`\`\`tsx
+async function getData() {
+  const res = await fetch("https://api.example.com/data", {
+    cache: "no-store"
+  });
+  return res.json();
+}
+
+export default async function Page() {
+  const data = await getData();
+  return <pre>{JSON.stringify(data, null, 2)}</pre>;
+}
+\`\`\`
+
+---
+
+## Benefits
+- SEO friendly
+- Faster first paint
+- Secure API calls
+
+---
+
+## When to Use
+- Auth-based pages
+- Dashboards
+- Personalized content
+`
+  ,
+  tryItCode: `async function getData() {
+  return { ok: true };
+}
+
+getData().then(res => console.log("data:", res));
+`
+},
+{
+  id: "next-gateway-auth",
+  title: "Gateway Handler & Reauth (Enterprise Web Apps)",
+  slug: "gateway-reauth",
+  content: `# Gateway Handler & Reauth
+
+## Why Gateway Handling?
+Enterprise apps (like IndiaMART) require:
+- Token validation
+- Session refresh
+- Centralized auth logic
+
+---
+
+## Middleware Concept
+Next.js middleware runs before requests.
+
+\`\`\`ts
+export function middleware(request) {
+  const token = request.cookies.get("token");
+  if (!token) {
+    return NextResponse.redirect("/login");
+  }
+}
+\`\`\`
+
+---
+
+## API Gateway Pattern
+- Frontend → Gateway → Backend
+- Central place for auth, headers, retries
+
+---
+
+## Re-auth Flow
+1. API returns 401
+2. Refresh token
+3. Retry request
+4. Redirect if refresh fails
+
+This pattern is widely used in enterprise apps.
+`
+  ,
+  tryItCode: `const token = null;
+if (!token) {
+  console.log("redirect to /login");
+}
+`
+},
+{
+  id: "next-navigation",
+  title: "Linking Between Pages & Navigation",
+  slug: "navigation",
+  content: `# Navigation in Next.js
+
+## Link Component
+\`\`\`tsx
+import Link from "next/link";
+
+<Link href="/products">Products</Link>
+\`\`\`
+
+---
+
+## useRouter
+\`\`\`tsx
+import { useRouter } from "next/navigation";
+
+const router = useRouter();
+router.push("/login");
+\`\`\`
+
+---
+
+## Back & Forward Navigation
+\`\`\`tsx
+router.back();
+\`\`\`
+
+Used for:
+- Wizards
+- Multi-step flows
+`
+  ,
+  tryItCode: `const history = ["/", "/products", "/products/1"];
+const back = history[history.length - 2];
+console.log("back to:", back);
+`
+},
+{
+  id: "next-styling",
+  title: "Styling Options (CSS Modules, Tailwind, Inline)",
+  slug: "styling",
+  content: `# Styling in Next.js
+
+## CSS Modules
+\`\`\`css
+.container {
+  padding: 16px;
+}
+\`\`\`
+
+\`\`\`tsx
+import styles from "./page.module.css";
+\`\`\`
+
+---
+
+## Tailwind CSS
+Utility-first styling.
+
+\`\`\`tsx
+<div className="p-4 text-lg font-bold">
+  Hello
+</div>
+\`\`\`
+
+---
+
+## Inline Styles
+\`\`\`tsx
+<div style={{ marginTop: 20 }} />
+\`\`\`
+
+---
+
+## Recommendation
+- Tailwind → Large apps
+- CSS Modules → Component isolation
+`
+  ,
+  tryItCode: `const styles = { marginTop: 20 };
+console.log("styles:", styles);
+`
+},
+{
+  id: "next-project",
+  title: "Project: Mini Blog / Product Listing with API",
+  slug: "next-project",
+  content: `# Project: Mini Blog / Product Listing
+
+## Goal
+Build a Next.js app with:
+- API data
+- Dynamic routing
+- SSR
+- Navigation
+
+---
+
+## Features
+- Product/blog listing page
+- Dynamic detail page
+- Server-side API fetching
+- SEO friendly pages
+
+---
+
+## High-Level Architecture
+
+### 1. Setup App Router
+Create project with App Router.
+
+### 2. Pages
+- \`/page.tsx\` → listing
+- \`/[id]/page.tsx\` → details
+
+### 3. API Integration
+Use server-side fetch.
+
+### 4. Navigation
+Link list → detail → back
+
+### 5. Enhancements
+- Loading UI
+- Error handling
+- Reusable layout
+
+---
+
+## What This Project Teaches
+- App Router mental model
+- SSR vs CSR
+- File-based routing
+- Production-ready patterns
+`
+  ,
+  tryItCode: `const products = [{ id: 1, name: "A" }, { id: 2, name: "B" }];
+const route = \"/products/\" + products[0].id;
+console.log(\"route:\", route);
+`
+}
+
      ]
    },
-   {
-     id: "hooks",
-     title: "Hooks",
-     slug: "hooks",
-     subtopics: [
-       {
-         id: "hooks-intro",
-         title: "Introducing Hooks",
-         slug: "hooks-intro",
-         content: `# Introducing Hooks
- 
- Hooks are a new addition in React 16.8. They let you use state and other React features without writing a class.
- 
- ## Motivation
- 
- Hooks solve a wide variety of seemingly unconnected problems in React that we've encountered over five years of writing and maintaining tens of thousands of components:
- 
- - **It's hard to reuse stateful logic between components**
- - **Complex components become hard to understand**
- - **Classes confuse both people and machines**
- 
- ## No Breaking Changes
- 
- Before we continue, note that Hooks are:
- 
- - **Completely opt-in.** You can try Hooks in a few components without rewriting any existing code.
- - **100% backwards-compatible.** Hooks don't contain any breaking changes.
- - **Available now.** Hooks are now available with the release of v16.8.0.`
-       },
-       {
-         id: "hooks-overview",
-         title: "Hooks at a Glance",
-         slug: "hooks-overview",
-         content: `# Hooks at a Glance
- 
- This page provides an overview of Hooks for experienced React users.
- 
- ## State Hook
- 
- \`\`\`jsx
- import React, { useState } from 'react';
- 
- function Example() {
-   const [count, setCount] = useState(0);
- 
-   return (
-     <div>
-       <p>You clicked {count} times</p>
-       <button onClick={() => setCount(count + 1)}>
-         Click me
-       </button>
-     </div>
-   );
- }
- \`\`\`
- 
- ## Effect Hook
- 
- \`\`\`jsx
- import React, { useState, useEffect } from 'react';
- 
- function Example() {
-   const [count, setCount] = useState(0);
- 
-   useEffect(() => {
-     document.title = \`You clicked \${count} times\`;
-   });
- 
-   return (
-     <p>You clicked {count} times</p>
-   );
- }
- \`\`\`
- 
- ## Rules of Hooks
- 
- - Only call Hooks at the top level
- - Only call Hooks from React functions`
-       },
-       {
-         id: "use-state",
-         title: "useState",
-         slug: "use-state",
-         content: `# useState
- 
- \`useState\` is a Hook that lets you add React state to function components.
- 
- ## Declaring a State Variable
- 
- \`\`\`jsx
- const [count, setCount] = useState(0);
- \`\`\`
- 
- \`useState\` returns a pair: the current state value and a function that lets you update it.
- 
- ## Functional Updates
- 
- If the new state is computed using the previous state, you can pass a function to setState:
- 
- \`\`\`jsx
- setCount(prevCount => prevCount + 1);
- \`\`\`
- 
- ## Lazy Initial State
- 
- If the initial state is the result of an expensive computation, you may provide a function instead:
- 
- \`\`\`jsx
- const [state, setState] = useState(() => {
-   const initialState = someExpensiveComputation(props);
-   return initialState;
- });
- \`\`\`
- 
- ## Bailing out of a state update
- 
- If you update a State Hook to the same value as the current state, React will bail out without rendering the children or firing effects.`
-       },
-       {
-         id: "use-effect",
-         title: "useEffect",
-         slug: "use-effect",
-         content: `# useEffect
- 
- The Effect Hook lets you perform side effects in function components.
- 
- ## Basic Usage
- 
- \`\`\`jsx
- useEffect(() => {
-   document.title = 'Hello World';
- });
- \`\`\`
- 
- ## Effects with Cleanup
- 
- Some effects require cleanup to prevent memory leaks:
- 
- \`\`\`jsx
- useEffect(() => {
-   const subscription = props.source.subscribe();
-   return () => {
-     subscription.unsubscribe();
-   };
- });
- \`\`\`
- 
- ## Conditionally Firing an Effect
- 
- Pass an array of dependencies to control when the effect runs:
- 
- \`\`\`jsx
- useEffect(() => {
-   document.title = \`You clicked \${count} times\`;
- }, [count]); // Only re-run if count changes
- \`\`\`
- 
- ## Empty Dependency Array
- 
- Passing an empty array \`[]\` means the effect runs only once on mount:
- 
- \`\`\`jsx
- useEffect(() => {
-   fetchData();
- }, []);
- \`\`\``
-       },
-       {
-         id: "use-context",
-         title: "useContext",
-         slug: "use-context",
-         content: `# useContext
- 
- \`useContext\` accepts a context object and returns the current context value.
- 
- ## Basic Usage
- 
- \`\`\`jsx
- const themes = {
-   light: { foreground: "#000", background: "#eee" },
-   dark: { foreground: "#fff", background: "#222" }
- };
- 
- const ThemeContext = React.createContext(themes.light);
- 
- function App() {
-   return (
-     <ThemeContext.Provider value={themes.dark}>
-       <Toolbar />
-     </ThemeContext.Provider>
-   );
- }
- 
- function ThemedButton() {
-   const theme = useContext(ThemeContext);
-   return (
-     <button style={{ background: theme.background, color: theme.foreground }}>
-       I am styled by theme context!
-     </button>
-   );
- }
- \`\`\`
- 
- ## When to Use Context
- 
- Context is designed for data that needs to be accessible by many components at different nesting levels. Apply it sparingly because it makes component reuse more difficult.`
-       }
-     ]
-   }
+   
  ];
  
  // Helper to get flattened list of all subtopics with their parent topic

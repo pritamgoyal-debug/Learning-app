@@ -8,14 +8,16 @@
    progress: ProgressMap;
  }
  
- export function Layout({ children, progress }: LayoutProps) {
-   return (
-     <div className="min-h-screen flex flex-col bg-background">
-       <Header />
-       <div className="flex flex-1 overflow-hidden">
-         <Sidebar progress={progress} />
-         {children}
-       </div>
-     </div>
-   );
- }
+export function Layout({ children, progress }: LayoutProps) {
+  return (
+    <div className="h-screen flex flex-col bg-background">
+      {/** Lock the app to the viewport so only inner panes scroll. */}
+      <Header />
+      <div className="flex flex-1 min-h-0 overflow-hidden">
+        {/** Allow sidebar/content to manage their own scroll areas. */}
+        <Sidebar progress={progress} />
+        {children}
+      </div>
+    </div>
+  );
+}

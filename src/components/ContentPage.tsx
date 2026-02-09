@@ -1,49 +1,62 @@
- import { useEffect, useRef, useCallback } from 'react';
- import { useParams } from 'react-router-dom';
- import { getSubtopicBySlug } from '@/data/handbookData';
- import { NavigationFooter } from './NavigationFooter';
+import { useEffect, useRef, useCallback } from 'react';
+import { useParams } from 'react-router-dom';
+import { getSubtopicBySlug } from '@/data/handbookData';
+import { NavigationFooter } from './NavigationFooter';
+import { CodeRunner } from './CodeRunner';
  
  interface ContentPageProps {
    onProgressUpdate: (subtopicId: string, progress: number) => void;
  }
  
  export function ContentPage({ onProgressUpdate }: ContentPageProps) {
-   const { topicSlug, subtopicSlug } = useParams<{ topicSlug: string; subtopicSlug: string }>();
-   const contentRef = useRef<HTMLDivElement>(null);
-   const containerRef = useRef<HTMLDivElement>(null);
+  const { topicSlug, subtopicSlug } = useParams<{ topicSlug: string; subtopicSlug: string }>();
+  const contentRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
  
    const data = topicSlug && subtopicSlug ? getSubtopicBySlug(topicSlug, subtopicSlug) : null;
  
-   const handleScroll = useCallback(() => {
-     if (!containerRef.current || !contentRef.current || !data) return;
+  const handleScroll = useCallback(() => {
+    if (!containerRef.current || !contentRef.current || !data) return;
+
+    const container = containerRef.current;
+    const content = contentRef.current;
+
+    // Throttle updates to once per animation frame for smoothness.
+    if (rafRef.current !== null) return;
+    rafRef.current = requestAnimationFrame(() => {
+      const scrollTop = container.scrollTop;
+      const scrollHeight = content.scrollHeight - container.clientHeight;
+
+      if (scrollHeight <= 0) {
+        onProgressUpdate(data.subtopic.id, 100);
+        rafRef.current = null;
+        return;
+      }
+
+      // Progress = (currentScroll / totalScrollableHeight) * 100
+      const progress = (scrollTop / scrollHeight) * 100;
+      onProgressUpdate(data.subtopic.id, progress);
+      rafRef.current = null;
+    });
+  }, [data, onProgressUpdate]);
  
-     const container = containerRef.current;
-     const content = contentRef.current;
-     
-     const scrollTop = container.scrollTop;
-     const scrollHeight = content.scrollHeight - container.clientHeight;
-     
-     if (scrollHeight <= 0) {
-       onProgressUpdate(data.subtopic.id, 100);
-       return;
-     }
- 
-     const progress = (scrollTop / scrollHeight) * 100;
-     onProgressUpdate(data.subtopic.id, progress);
-   }, [data, onProgressUpdate]);
- 
-   useEffect(() => {
-     const container = containerRef.current;
-     if (!container) return;
- 
-     container.addEventListener('scroll', handleScroll);
-     // Check initial progress (for short content)
-     handleScroll();
- 
-     return () => {
-       container.removeEventListener('scroll', handleScroll);
-     };
-   }, [handleScroll]);
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    container.addEventListener('scroll', handleScroll);
+    // Check initial progress (for short content)
+    handleScroll();
+
+    return () => {
+      container.removeEventListener('scroll', handleScroll);
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, [handleScroll]);
  
    // Reset scroll on route change
    useEffect(() => {
@@ -52,26 +65,37 @@
      }
    }, [topicSlug, subtopicSlug]);
  
-   if (!data) {
-     return (
-       <div className="flex-1 flex items-center justify-center p-8">
-         <p className="text-muted-foreground">Select a topic from the sidebar to get started.</p>
-       </div>
-     );
-   }
- 
-   return (
-     <div ref={containerRef} className="flex-1 overflow-y-auto">
-       <div ref={contentRef} className="max-w-3xl mx-auto px-6 py-8 md:px-8 lg:px-12">
-         <article className="prose prose-neutral max-w-none">
-           <div className="content-markdown" dangerouslySetInnerHTML={{ __html: parseMarkdown(data.subtopic.content) }} />
-         </article>
-         <NavigationFooter
-           currentTopicSlug={topicSlug!}
-           currentSubtopicSlug={subtopicSlug!}
-         />
-       </div>
-     </div>
+  if (!data) {
+    return (
+      <div className="flex-1 flex items-center justify-center p-8">
+        <p className="text-muted-foreground">Select a topic from the sidebar to get started.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div ref={containerRef} className="flex-1 min-h-0 overflow-y-auto">
+      {/** Make the content pane the only scrollable area. */}
+      <div ref={contentRef} className="max-w-3xl mx-auto px-6 py-8 md:px-8 lg:px-12">
+        <article className="prose prose-neutral max-w-none">
+          <div className="content-markdown" dangerouslySetInnerHTML={{ __html: parseMarkdown(data.subtopic.content) }} />
+        </article>
+        {data.subtopic.tryItCode && (
+          <section className="tryit-section">
+            {/** Optional embedded code runner for this subsection. */}
+            <CodeRunner
+              key={data.subtopic.id}
+              runnerId={data.subtopic.id}
+              defaultCode={data.subtopic.tryItCode}
+            />
+          </section>
+        )}
+        <NavigationFooter
+          currentTopicSlug={topicSlug!}
+          currentSubtopicSlug={subtopicSlug!}
+        />
+      </div>
+    </div>
    );
  }
  

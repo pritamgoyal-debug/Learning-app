@@ -15,16 +15,12 @@
      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
    }, [progress]);
  
-   const updateProgress = useCallback((subtopicId: string, value: number) => {
-     setProgress(prev => {
-       const currentProgress = prev[subtopicId] || 0;
-       // Only update if new progress is higher
-       if (value > currentProgress) {
-         return { ...prev, [subtopicId]: Math.min(100, Math.round(value)) };
-       }
-       return prev;
-     });
-   }, []);
+  const updateProgress = useCallback((subtopicId: string, value: number) => {
+    setProgress(prev => {
+      // Always reflect current scroll position (can increase or decrease).
+      return { ...prev, [subtopicId]: Math.min(100, Math.max(0, Math.round(value))) };
+    });
+  }, []);
  
    const getProgress = useCallback((subtopicId: string): number => {
      return progress[subtopicId] || 0;
